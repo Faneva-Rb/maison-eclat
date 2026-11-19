@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ButtonPrimary from './ui/button-primary';
+import ButtonPrimary from '../ui/button-primary';
 
 const navigationItems = [
   { label: 'Notre maison', href: '#notre-maison' },

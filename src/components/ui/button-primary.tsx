@@ -7,7 +7,7 @@ interface ButtonPrimaryProps {
   href?: string;
 }
 
-export default function Button({
+export default function ButtonPrimary({
   children,
   onClick,
   href = "",

@@ -1,5 +1,10 @@
-import Header from "./components/Header"
-import Hero from "./components/Hero"
+import About from "./components/section/About"
+import Contact from "./components/section/Contact"
+import Header from "./components/section/Header"
+import Hero from "./components/section/Hero"
+import Reason from "./components/section/Reason"
+import Services from "./components/section/Service"
+
 
 function App() {
 
@@ -7,6 +12,11 @@ function App() {
     <div>
       <Header />
       <Hero />
+      <About />
+      <Services />
+      <Reason />
+      <Contact />
+
     </div>
 
   )

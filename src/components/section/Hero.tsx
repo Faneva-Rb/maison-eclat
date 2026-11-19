@@ -1,4 +1,4 @@
-import ButtonPrimary from "./ui/button-primary";
+import ButtonPrimary from "../ui/button-primary";
 
 export default function Hero() {
   return (
@@ -13,7 +13,7 @@ export default function Hero() {
         className="absolute inset-0 h-full w-full object-cover max-[600px]:object-[72%_center]"
         data-layer="Réception au château"
         data-node-id="2-37"
-        src="/2-37.webp"
+        src="/img/2-37.webp"
       />
       <div
         aria-hidden="true"
