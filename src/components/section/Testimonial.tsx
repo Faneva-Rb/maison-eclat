@@ -39,7 +39,6 @@ export default function Testimonial({
     label = "Paroles de clients",
     title = "Leurs souvenirs, notre fierté.",
     testimonials = DEFAULT_TESTIMONIALS,
-    note = "Témoignages d’illustration — à remplacer par vos avis clients vérifiés.",
     className = "",
 }: TestimonialProps) {
     return (
@@ -82,11 +81,7 @@ export default function Testimonial({
                     ))}
                 </ul>
 
-                {note && (
-                    <p className="mt-12 font-inter text-[0.8rem] font-normal text-[#62665f]">
-                        {note}
-                    </p>
-                )}
+                
             </div>
         </section>
     );
