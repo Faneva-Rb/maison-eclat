@@ -1,16 +1,14 @@
-import About from "./components/section/About"
-import Contact from "./components/section/Contact"
-import Footer from "./components/section/Footer"
-import Header from "./components/section/Header"
-import Hero from "./components/section/Hero"
-import Reason from "./components/section/Reason"
-import Services from "./components/section/Service"
+import About from "./components/sections/About"
+import Contact from "./components/sections/Contact"
+import Footer from "./components/layout/Footer"
+import Header from "./components/layout/Header"
+import Hero from "./components/sections/Hero"
+import Reason from "./components/sections/Reason"
+import Services from "./components/sections/Services"
+import Testimonial from "./components/sections/Testimonial"
 import ScrollToTop from "./components/ui/scroll-to-top"
-import Testimonial from "./components/section/Testimonial"
-
 
 function App() {
-
   return (
     <div>
       <Header />
@@ -22,9 +20,7 @@ function App() {
       <Contact />
       <Footer />
       <ScrollToTop />
-
     </div>
-
   )
 }
 
