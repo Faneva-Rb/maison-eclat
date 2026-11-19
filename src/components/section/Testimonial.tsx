@@ -35,7 +35,7 @@ function Stars({ rating }: { rating: number }) {
     );
 }
 
-export function Testimonial({
+export default function Testimonial({
     label = "Paroles de clients",
     title = "Leurs souvenirs, notre fierté.",
     testimonials = DEFAULT_TESTIMONIALS,
@@ -91,5 +91,3 @@ export function Testimonial({
         </section>
     );
 }
-
-export default Testimonial;

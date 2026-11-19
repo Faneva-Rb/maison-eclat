@@ -54,7 +54,7 @@ export default function Hero() {
         </p>
 
         <div className="mt-[39px] flex items-center gap-4 max-[600px]:mt-7 max-[600px]:flex-col max-[600px]:items-stretch max-[600px]:gap-3">
-        <ButtonPrimary href="#services">Découvrir nos services</ButtonPrimary>
+        <ButtonPrimary href="#nos-services">Découvrir nos services</ButtonPrimary>
           
         </div>
 

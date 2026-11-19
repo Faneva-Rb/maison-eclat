@@ -5,8 +5,8 @@ import Header from "./components/section/Header"
 import Hero from "./components/section/Hero"
 import Reason from "./components/section/Reason"
 import Services from "./components/section/Service"
-import Testimonial from "./components/section/Testimonial"
 import ScrollToTop from "./components/ui/scroll-to-top"
+import Testimonial from "./components/section/Testimonial"
 
 
 function App() {
