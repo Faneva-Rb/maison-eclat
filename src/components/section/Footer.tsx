@@ -11,7 +11,7 @@ export function Footer({
   exploreLinks = [
     { label: "Notre maison", href: "#notre-maison" },
     { label: "Nos services", href: "#nos-services" },
-    { label: "Nos réalisations", href: "#realisations" },
+    { label: "Pourquoi nous choisir ? ", href: "#pourquoi-nous-choisir" },
     { label: "Demander un devis", href: "#contact" },
   ],
   contactTitle = "Nous contacter",
