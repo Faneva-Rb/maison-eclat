@@ -64,7 +64,7 @@ export default function Testimonial({
                             <figure className="flex h-full flex-col">
                                 <Stars rating={t.rating ?? 5} />
 
-                                <blockquote className="mt-6 font-cormorant text-[28px] font-normal leading-[1.3] text-maison-ink max-[600px]:text-[24px]">
+                                <blockquote className="mt-6 font-cormorant text-[25px] font-normal leading-[1.3] text-maison-ink max-[600px]:text-[24px]">
                                     <p>« {t.quote} »</p>
                                 </blockquote>
 
