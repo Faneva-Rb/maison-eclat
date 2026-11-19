@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ButtonPrimary from '../ui/button-primary';
+import ButtonSecondary from '../ui/button-secondary';
 
 const navigationItems = [
   { label: 'Notre maison', href: '#notre-maison' },
@@ -62,7 +62,7 @@ function Header() {
             </a>
           ))}
         </div>
-        <ButtonPrimary href="#contact">Demander un devis</ButtonPrimary>
+        <ButtonSecondary href="#contact">Demander un devis</ButtonSecondary>
       </nav>
 
       <button
