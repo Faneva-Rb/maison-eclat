@@ -1,29 +1,5 @@
+import type { Occasion, Service, ServiceCardProps } from "../../types/service";
 
-interface Service {
-    id: string;
-    layer: string;
-    nodeId: string;
-    image: string;
-    imageAlt: string;
-    imageNodeId: string;
-    number: string;
-    numberNodeId: string;
-    title: string;
-    titleNodeId: string;
-    description: string;
-    descriptionLayer: string;
-    descriptionNodeId: string;
-    linkNodeId: string;
-}
-
-interface Occasion {
-    label: string;
-    nodeId: string;
-}
-
-interface ServiceCardProps {
-    service: Service;
-}
 
 const services: Service[] = [
     {
@@ -125,16 +101,7 @@ function ServiceCard({ service }: ServiceCardProps) {
                 {service.description}
             </p>
 
-            <a
-                className="mt-[54px] inline-flex w-fit items-center font-inter text-xs font-normal leading-4 text-[#8b6d38] no-underline transition-colors duration-150 hover:text-[#6f562b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maison-ink"
-                data-layer="Découvrir la prestation  ↗"
-                data-node-id={service.linkNodeId}
-                href="#nos-services"
-            >
-                <span className="whitespace-pre">
-                    Découvrir la prestation  ↗
-                </span>
-            </a>
+           
         </article>
     );
 }

@@ -4,7 +4,7 @@ import ButtonPrimary from '../ui/button-primary';
 const navigationItems = [
   { label: 'Notre maison', href: '#notre-maison' },
   { label: 'Nos services', href: '#nos-services' },
-  { label: 'Réalisations', href: '#realisations' },
+  { label: 'Pourquoi nous choisir ?', href: '#pourquoi-nous-choisir' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -18,7 +18,7 @@ function Header() {
 
   return (
     <header
-      className="relative grid h-[100px] w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center overflow-visible bg-maison-ink px-24 max-[1000px]:grid-cols-[minmax(0,1fr)_auto] max-[1000px]:h-[82px] max-[1000px]:px-12 max-[600px]:px-6"
+      className="relative top-0 z-50 grid h-[80px] w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center overflow-visible bg-maison-ink px-24 max-[1000px]:grid-cols-[minmax(0,1fr)_auto] max-[1000px]:h-[82px] max-[1000px]:px-12 max-[600px]:px-6"
       data-layer="Navigation"
       data-node-id="2-3"
     >
@@ -53,7 +53,7 @@ function Header() {
         <div className="col-start-2  flex items-center justify-center gap-5 whitespace-nowrap max-[1000px]:mt-0 max-[1000px]:flex-col max-[1000px]:items-stretch max-[1000px]:gap-[18px]">
           {navigationItems.map(({ label, href }) => (
             <a
-              className="font-inter text-xs font-normal leading-[1.4] text-maison-cream no-underline transition-colors duration-150 hover:text-maison-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maison-cream max-[1000px]:text-sm"
+              className="font-inter text-sm font-normal leading-[1.4] text-maison-cream no-underline transition-colors duration-150 hover:text-maison-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maison-cream max-[1000px]:text-sm"
               href={href}
               key={label}
               onClick={closeMenu}
@@ -62,7 +62,7 @@ function Header() {
             </a>
           ))}
         </div>
-        <ButtonPrimary>Demander un devis</ButtonPrimary>
+        <ButtonPrimary href="#contact">Demander un devis</ButtonPrimary>
       </nav>
 
       <button

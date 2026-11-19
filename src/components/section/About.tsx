@@ -1,28 +1,28 @@
-export function About() {
+export default function About() {
     return (
         <section
+            aria-labelledby="about-heading"
+            className="bg-maison-cream py-20 max-[600px]:py-16"
             id="notre-maison"
-            aria-labelledby="me-intro-title"
-            className="bg-[#F8F5EE] px-6 py-12 md:px-[clamp(1.5rem,6.7vw,6rem)] md:py-[clamp(3rem,8vw,6.5rem)"
         >
-            <div className="grid grid-cols-1 items-start gap-y-7 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-y-0">
-                <p className="font-['Inter',-apple-system,'Segoe_UI',Roboto,sans-serif] text-[0.8125rem] font-normal uppercase tracking-[0.03em] text-[#8A6D3B] md:mt-3">
+            <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-y-7 px-24 max-[1000px]:px-12 max-[600px]:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-y-0">
+                <p className="font-inter text-[10px] font-normal uppercase leading-3 tracking-[0.03em] text-[#8b6d38] md:mt-3">
                     La Maison Éclat
                 </p>
 
                 <div>
                     <h2
-                        id="me-intro-title"
-                        className="font-['Cormorant_Garamond',Cormorant,Garamond,Georgia,serif] text-[clamp(2.25rem,3.4vw,3rem)] font-normal leading-[1.1] tracking-[-0.005em] text-[#1A1B1A]"
+                        className="font-cormorant text-[46px] font-normal leading-[55px] text-maison-ink max-[600px]:text-[36px] max-[600px]:leading-[43px]"
+                        id="about-heading"
                     >
                         Les beaux moments méritent, une attention particulière.
                     </h2>
 
-                    <p className="mt-8 max-w-[70ch] font-['Inter',-apple-system,'Segoe_UI',Roboto,sans-serif] text-[clamp(0.95rem,1.05vw,1.0625rem)] font-normal leading-[1.75] text-[#6B6B68]">
+                    <p className="mt-8 max-w-[70ch] font-inter text-sm font-normal leading-[1.75] text-[#62665f]">
                         Nous réunissons le goût des belles tables et l’exigence d’un service irréprochable. À vos côtés, nous imaginons des réceptions sincères, élégantes et résolument personnelles.
                     </p>
 
-                    <p className="mt-11 font-['Cormorant_Garamond',Cormorant,Garamond,Georgia,serif] text-[clamp(1.5rem,2vw,1.75rem)] font-normal italic leading-[1.3] text-[#8A6D3B]">
+                    <p className="mt-11 font-cormorant text-[28px] font-normal italic leading-[1.3] text-[#8b6d38] max-[600px]:text-[24px]">
                         Une seule ambition : vous laisser savourer l’instant.
                     </p>
                 </div>
@@ -30,5 +30,3 @@ export function About() {
         </section>
     );
 }
-
-export default About;

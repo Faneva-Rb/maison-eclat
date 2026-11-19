@@ -1,26 +1,6 @@
 import { useId, useState, type ChangeEvent, type FormEvent } from "react";
+import type { ContactFormValues, ContactProps } from "../../types/contact";
 
-
-
-export interface ContactFormValues {
-    nom: string;
-    email: string;
-    typeEvenement: string;
-    invites: string;
-    date: string;
-    lieu: string;
-}
-
-export interface ContactProps {
-    label?: string;
-    titleLines?: string[];
-    description?: string;
-    tagline?: string;
-    formTitle?: string;
-    eventTypes?: string[];
-    onSubmit?: (values: ContactFormValues) => void | Promise<void>;
-    className?: string;
-}
 
 const EMPTY: ContactFormValues = {
     nom: "",
@@ -31,11 +11,10 @@ const EMPTY: ContactFormValues = {
     lieu: "",
 };
 
-const serif = "font-['Cormorant_Garamond',Cormorant,Garamond,Georgia,serif]";
-const sans = "font-['Inter',-apple-system,'Segoe_UI',Roboto,sans-serif]";
-
-const labelCls = `mb-2 block ${sans} text-[0.9rem] font-normal text-[#1A1B1A]`;
-const fieldCls = `h-[2.9rem] w-full border border-[#E2DBCB] bg-white px-4 ${sans} text-[0.95rem] text-[#1A1B1A] placeholder:text-[#8A8A86] outline-none transition-colors focus:border-[#8A6D3B] focus-visible:ring-2 focus-visible:ring-[#8A6D3B]/30`;
+const labelCls =
+    "mb-2 block font-inter text-sm font-normal text-maison-ink";
+const fieldCls =
+    "h-[2.9rem] w-full border border-[#E2DBCB] bg-white px-4 font-inter text-sm text-maison-ink placeholder:text-[#8A8A86] outline-none transition-colors focus:border-[#8b6d38] focus-visible:ring-2 focus-visible:ring-[#8b6d38]/30";
 
 export function Contact({
     label = "Votre prochain beau moment",
@@ -81,20 +60,19 @@ export function Contact({
     return (
         <section
             aria-labelledby={id("title")}
-            className={`bg-[#E9E0CE] px-6 py-12 md:px-[clamp(1.5rem,6.7vw,6rem)] md:py-[clamp(3rem,5vw,4.5rem)] ${className}`}
+            className={`bg-[#E9E0CE] py-20 max-[600px]:py-16 ${className}`}
+            id="contact"
         >
-            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-x-24">
+            <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-12 px-24 max-[1000px]:px-12 max-[600px]:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-x-24">
                 {/* Colonne texte */}
                 <div>
-                    <p
-                        className={`${sans} text-[0.8125rem] font-normal uppercase tracking-[0.03em] text-[#8A6D3B]`}
-                    >
+                    <p className="font-inter text-[10px] font-normal uppercase leading-3 tracking-[0.03em] text-[#8b6d38] md:mt-3">
                         {label}
                     </p>
 
                     <h2
                         id={id("title")}
-                        className={`${serif} mt-10 text-[clamp(2.5rem,4.4vw,3.75rem)] font-normal leading-[1.15] text-[#1A1B1A]`}
+                        className="mt-10 font-cormorant text-[46px] font-normal leading-[55px] text-maison-ink max-[600px]:text-[36px] max-[600px]:leading-[43px]"
                     >
                         {titleLines.map((line, i) => (
                             <span key={i} className="lg:block">
@@ -104,15 +82,11 @@ export function Contact({
                         ))}
                     </h2>
 
-                    <p
-                        className={`${sans} mt-8 max-w-[36ch] text-[clamp(0.95rem,1.1vw,1.0625rem)] leading-[1.75] text-[#6B6B68]`}
-                    >
+                    <p className="mt-8 max-w-[36ch] font-inter text-sm font-normal leading-[1.75] text-[#62665f]">
                         {description}
                     </p>
 
-                    <p
-                        className={`${serif} mt-10 text-[clamp(1.5rem,2vw,1.75rem)] font-normal italic leading-[1.3] text-[#8A6D3B]`}
-                    >
+                    <p className="mt-10 font-cormorant text-[28px] font-normal italic leading-[1.3] text-[#8b6d38] max-[600px]:text-[24px]">
                         {tagline}
                     </p>
                 </div>
@@ -120,15 +94,13 @@ export function Contact({
                 {/* Formulaire */}
                 <form
                     onSubmit={handleSubmit}
-                    className="bg-[#F8F5EE] p-6 sm:p-8 lg:p-7"
+                    className="bg-maison-cream p-6 sm:p-8 lg:p-7"
                     noValidate={false}
                 >
-                    <h3
-                        className={`${serif} text-[clamp(1.75rem,2.4vw,2.125rem)] font-normal leading-tight text-[#1A1B1A]`}
-                    >
+                    <h3 className="font-cormorant text-[32px] font-normal leading-tight text-maison-ink max-[600px]:text-[28px]">
                         {formTitle}
                     </h3>
-                    <p className={`${sans} mt-3 text-[0.85rem] text-[#6B6B68]`}>
+                    <p className="mt-3 font-inter text-sm text-[#62665f]">
                         Les champs marqués d’un * sont obligatoires.
                     </p>
 
@@ -179,14 +151,15 @@ export function Contact({
                                         required
                                         value={values.typeEvenement}
                                         onChange={handleChange("typeEvenement")}
-                                        className={`${fieldCls} cursor-pointer appearance-none pr-10 ${values.typeEvenement ? "" : "text-[#8A8A86]"
-                                            }`}
+                                        className={`${fieldCls} cursor-pointer appearance-none pr-10 ${
+                                            values.typeEvenement ? "" : "text-[#8A8A86]"
+                                        }`}
                                     >
                                         <option value="" disabled>
                                             Sélectionner
                                         </option>
                                         {eventTypes.map((t) => (
-                                            <option key={t} value={t} className="text-[#1A1B1A]">
+                                            <option key={t} value={t} className="text-maison-ink">
                                                 {t}
                                             </option>
                                         ))}
@@ -194,7 +167,7 @@ export function Contact({
                                     <svg
                                         aria-hidden="true"
                                         viewBox="0 0 12 12"
-                                        className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-[#6B6B68]"
+                                        className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-[#62665f]"
                                         fill="none"
                                         stroke="currentColor"
                                         strokeWidth="1.5"
@@ -256,7 +229,7 @@ export function Contact({
                     <button
                         type="submit"
                         disabled={status === "sending"}
-                        className={`mt-9 flex h-[3.25rem] w-full items-center justify-center gap-3 bg-[#1A1F1B] ${sans} text-[1rem] font-normal text-[#F8F5EE] transition-colors hover:bg-[#2A312B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6D3B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F5EE] disabled:cursor-not-allowed disabled:opacity-70`}
+                        className="mt-9 flex h-[3.25rem] w-full items-center justify-center gap-3 bg-maison-ink font-inter text-base font-normal text-maison-cream transition-colors hover:bg-[#2A312B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b6d38] focus-visible:ring-offset-2 focus-visible:ring-offset-maison-cream disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande"}
                         <svg
@@ -274,7 +247,7 @@ export function Contact({
                     <p
                         role="status"
                         aria-live="polite"
-                        className={`${sans} mt-4 text-[0.8rem] text-[#6B6B68]`}
+                        className="mt-4 font-inter text-[0.8rem] text-[#62665f]"
                     >
                         {status === "sent"
                             ? "Merci, votre demande a bien été envoyée. Nous revenons vers vous très vite."
